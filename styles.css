@@ -1,0 +1,78 @@
+:root{
+  --radius-2xl: 1rem;
+}
+
+body{
+  background: #f7f8fb;
+}
+
+/* Mejoras móviles */
+.mobile-safe { -webkit-tap-highlight-color: transparent; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.shadow-soft{
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 6px 18px rgba(12, 30, 66, 0.06);
+}
+
+/* Tarjetas con área táctil */
+.tap-card .card-body{ padding: .9rem 1rem; }
+
+/* Encabezados de tabla */
+.table thead th{
+  font-weight: 600;
+  color: #68718a;
+  background: #f2f4f8;
+  border-bottom: none;
+}
+
+/* Badges suaves */
+.badge-soft{
+  background: #eef2ff;
+  color: #3b5bdb;
+  border: 1px solid #dfe4ff;
+}
+.badge-danger-soft{
+  background: #fff0f0;
+  color: #e03131;
+  border: 1px solid #ffd1d1;
+}
+.badge-success-soft{
+  background: #e6fcf5;
+  color: #0ca678;
+  border: 1px solid #c3fae8;
+}
+
+.form-text{ font-size: .8rem; }
+#alertsArea .alert{ border-radius: .75rem; }
+
+/* Inputs number sin flechas */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance: none; margin: 0; }
+
+/* Tablas apiladas (estilo “cards”) en móviles */
+@media (max-width: 576px){
+  .stack-table thead{ display: none; }
+  .stack-table tr{
+    display: block;
+    margin-bottom: .75rem;
+    background: #fff;
+    border-radius: .75rem;
+    box-shadow: 0 4px 12px rgba(12,30,66,.06);
+    padding: .5rem .75rem;
+  }
+  .stack-table td{
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: .5rem;
+    border: none !important;
+    padding: .2rem 0 !important;
+  }
+  .stack-table td::before{
+    content: attr(data-label);
+    font-weight: 600;
+    color: #68718a;
+  }
+  .table-responsive{ overflow: visible; }
+}
